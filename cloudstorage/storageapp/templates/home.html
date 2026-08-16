@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <title>Cloud File Storage</title>
+     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+
+<h2>Cloud File Storage System</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Upload</button>
+</form>
+
+<hr>
+
+<h3>Uploaded Files</h3>
+
+{% for file in files %}
+<p>
+<a href="{{ file.file.url }}">{{ file.file.name }}</a>
+
+<a href="{{ file.file.url }}" download class="download">Download</a>
+
+<a href="{% url 'delete' file.id %}" class="delete">Delete</a>
+</p>
+{% empty %}
+No files uploaded.
+{% endfor %}
+</div>
+</body>
+</html>
