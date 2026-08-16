@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Data Deduplication System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Cloud Data Deduplication System</h2>
+
+<p class="msg">{{ message }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    {% if form.errors %}
+<div class="msg">
+    {{ form.errors }}
+</div>
+{% endif %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+{% if message %}
+{% endif %}
+</form>
+
+<hr>
+
+<h3>Stored Records</h3>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+</tr>
+
+{% for student in students %}
+<tr>
+<td>{{ student.name }}</td>
+<td>{{ student.email }}</td>
+<td>{{ student.phone }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
