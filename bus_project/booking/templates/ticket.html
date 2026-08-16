@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Bus Ticket</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f2f6ff;
+        }
+
+        .ticket {
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d6efd;
+        }
+
+        p {
+            font-size: 17px;
+            padding: 5px;
+        }
+
+        button {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="ticket">
+
+    <h2>🚌 BUS TICKET</h2>
+
+    <hr>
+
+    <p>
+        <b>Name:</b>
+        {{ booking.name }}
+    </p>
+
+    <p>
+        <b>Email:</b>
+        {{ booking.email }}
+    </p>
+
+    <p>
+        <b>Phone:</b>
+        {{ booking.phone }}
+    </p>
+
+    <p>
+        <b>Bus:</b>
+        {{ booking.bus }}
+    </p>
+
+    <p>
+        <b>Travel Date:</b>
+        {{ booking.travel_date }}
+    </p>
+
+    <p>
+        <b>Number of Seats:</b>
+        {{ booking.seats }}
+    </p>
+
+    <p>
+        <b>Total Price:</b>
+        ₹{{ booking.price }}
+    </p>
+
+    <hr>
+
+    <center>
+
+        <button onclick="window.print()">
+            🖨️ Download / Print Ticket
+        </button>
+
+    </center>
+
+</div>
+
+</body>
+
+</html>

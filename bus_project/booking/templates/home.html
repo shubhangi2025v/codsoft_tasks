@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Bus Ticket Reservation System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .header {
+            background: #1f4e78;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #1f4e78;
+            border-bottom: 2px solid #e5e5e5;
+            padding-bottom: 12px;
+        }
+
+        .message {
+            background: #dff6e4;
+            color: #176b2c;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1f4e78;
+        }
+
+        .button-area {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .book-btn {
+            background: #1f4e78;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .book-btn:hover {
+            background: #163b5c;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 900px;
+        }
+
+        th {
+            background: #1f4e78;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        .delete-btn {
+            color: #d62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            color: #1f4e78;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover,
+        .download-btn:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 94%;
+                margin: 15px auto;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🚌 Cloud Bus Ticket Reservation System</h1>
+        <p>Book Your Bus Tickets Easily and Securely</p>
+    </div>
+
+
+    <!-- BOOKING FORM -->
+    <div class="card">
+
+        <h2>🎫 Book Your Ticket</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <!-- NAME -->
+                <div class="form-group">
+                    <label for="id_name">Passenger Name</label>
+                    {{ form.name }}
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label for="id_email">Email</label>
+                    {{ form.email }}
+                </div>
+
+
+                <!-- PHONE -->
+                <div class="form-group">
+                    <label for="id_phone">Phone Number</label>
+                    {{ form.phone }}
+                </div>
+
+
+                <!-- BUS -->
+                <div class="form-group">
+                    <label>Select Bus</label>
+                    {{ form.bus }}
+                </div>
+
+
+                <!-- DATE -->
+                <div class="form-group">
+                    <label for="id_travel_date">Travel Date</label>
+                    {{ form.travel_date }}
+                </div>
+
+
+                <!-- SEATS -->
+                <div class="form-group">
+                    <label for="id_seats">Number of Seats</label>
+                    {{ form.seats }}
+                </div>
+
+            </div>
+
+
+            <div class="button-area">
+
+                <button type="submit" class="book-btn">
+                    🎫 Book Ticket
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- BOOKED TICKETS -->
+    <div class="card">
+
+        <h2>📋 Booked Tickets</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Bus</th>
+                        <th>Travel Date</th>
+                        <th>Seats</th>
+                        <th>Total Price</th>
+                        <th>Action</th>
+                        <th>Download</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+
+                        <td>
+                            {{ booking.name }}
+                        </td>
+
+                        <td>
+                            {{ booking.email }}
+                        </td>
+
+                        <td>
+                            {{ booking.phone }}
+                        </td>
+
+                        <td>
+                            {{ booking.bus }}
+                        </td>
+
+                        <td>
+                            {{ booking.travel_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ booking.seats }}
+                        </td>
+
+                        <td>
+                            ₹{{ booking.price }}
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'delete_booking' booking.id %}"
+                                class="delete-btn">
+                                Delete
+                            </a>
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'ticket' booking.id %}"
+                                class="download-btn">
+                                Download Ticket
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="9">
+                            No tickets booked yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        © 2026 Cloud Bus Ticket Reservation System
+        | Developed by Subhadradevi Hulle
+
+    </div>
+
+</div>
+
+</body>
+</html>
